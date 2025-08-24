@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Choix d'images</title>
+</head>
+<body>
+<div id="game-area" style="text-align: center;">
+  <div id="images-area" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 20px;">
+    <img id="img-left" src="" style="width: 200px; cursor: pointer;">
+    <img id="img-right" src="" style="width: 200px; cursor: pointer;">
+  </div>
+  <div id="result-area" style="display: none;">
+    <p>Voici votre tenue préférée :</p>
+    <img id="favorite-img" src="" style="width: 250px;">
+    <div style="margin-top: 15px;">
+      <button onclick="restart()" style="padding: 10px 20px;">Refaire le choix</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const images = [
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image8.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image7.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image6.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image5.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image4.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image3.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image2.jpg",
+    "https://lhetjoris.wordpress.com/wp-content/uploads/2025/08/image1.jpg"
+  ];
+
+  let index = 0;
+  const favoriteImages = [];
+
+  function startGame() {
+    index = 0;
+    favoriteImages.length = 0;
+    document.getElementById('images-area').style.display = 'flex';
+    document.getElementById('result-area').style.display = 'none';
+    showImages();
+  }
+
+  function showImages() {
+    if (index >= images.length - 1) {
+      showResult();
+      return;
+    }
+    document.getElementById('images-area').style.display = 'flex';
+
+    document.getElementById('img-left').src = images[index];
+    document.getElementById('img-right').src = images[index + 1];
+
+    document.getElementById('img-left').onclick = () => chooseFavorite('left');
+    document.getElementById('img-right').onclick = () => chooseFavorite('right');
+  }
+
+  function chooseFavorite(side) {
+    if (side === 'left') {
+      favoriteImages.push(images[index]);
+    } else {
+      favoriteImages.push(images[index + 1]);
+    }
+    index += 2;
+    showImages();
+  }
+
+  function showResult() {
+    document.getElementById('images-area').style.display = 'none';
+    document.getElementById('result-area').style.display = 'block';
+    const lastFav = favoriteImages[favoriteImages.length - 1];
+    document.getElementById('favorite-img').src = lastFav;
+  }
+
+  function restart() {
+    startGame();
+  }
+
+  window.onload = startGame;
+</script>
+</body>
+</html>
